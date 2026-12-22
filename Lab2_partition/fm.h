@@ -3,6 +3,9 @@
 
 #include "partition.hpp"
 #include <cassert>
+#include <climits>
+#include <ctime>
+#include <iomanip>
 #include <fstream>
 #include <iostream>
 #include <string>

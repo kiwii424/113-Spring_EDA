@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8a8a"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="20" y="30" width="170" height="86" rx="6" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="105.0" y="46.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="middle">Inputs</text>
+<text x="105.0" y="64.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">.gmp  area, chips, bumps</text>
+<text x="105.0" y="82.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">.gcl  edge capacities</text>
+<text x="105.0" y="100.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">.cst  weights, cost maps</text>
+<rect x="20" y="170" width="170" height="70" rx="6" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="105.0" y="187.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="middle">G-cell grid</text>
+<text x="105.0" y="205.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">M1 vertical, M2 horizontal,</text>
+<text x="105.0" y="223.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">edge usage = 0</text>
+<path d="M 105 116 L 105 168" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="250" y="20" width="410" height="290" rx="6" fill="#eaf2fc" stroke="#257de0" stroke-width="1.4"/>
+<text x="455.0" y="165.0" font-size="13" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle"></text>
+<text x="455" y="42" font-size="13" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="middle">for net i in input order: A* from bump i (chip 1)</text>
+<text x="455" y="60" font-size="13" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="middle">to bump i (chip 2)</text>
+<rect x="270" y="78" width="370" height="46" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="455.0" y="92.5" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">pop the open-list cell with the lowest cost</text>
+<text x="455.0" y="109.5" font-size="11" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">γ·cost so far + α·wirelength + β·overflow + w·h</text>
+<rect x="270" y="134" width="370" height="46" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="455.0" y="148.5" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">expand 4 neighbours; step pays the next cell's cost</text>
+<text x="455.0" y="165.5" font-size="11" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">on the layer of the move (M2 for x, M1 for y)</text>
+<path d="M 455 124 L 455 132" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="270" y="190" width="370" height="46" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="455.0" y="204.5" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">+ via cost when the direction changes layer;</text>
+<text x="455.0" y="221.5" font-size="11" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">+ penalty when the edge is already at capacity</text>
+<path d="M 455 180 L 455 188" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="270" y="246" width="370" height="46" rx="6" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="455.0" y="260.5" font-size="12" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">at the target: trace back, add the path's</text>
+<text x="455.0" y="277.5" font-size="11" font-weight="400" fill="#191919" text-anchor="middle" dominant-baseline="middle">edge usage to the grid</text>
+<path d="M 455 236 L 455 244" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 190 205 L 248 205" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="720" y="244" width="160" height="70" rx="6" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="800.0" y="261.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="middle">Next net</text>
+<text x="800.0" y="279.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">sees the congestion</text>
+<text x="800.0" y="297.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">left by earlier nets</text>
+<path d="M 640 279 L 718 279" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M 800 244 L 800 190 L 662 190" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="720" y="50" width="160" height="56" rx="6" fill="#f6f6f6" stroke="#8a8a8a" stroke-width="1.4"/>
+<text x="800.0" y="69.0" font-size="13" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="middle">Output .lg</text>
+<text x="800.0" y="87.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">segments and vias</text>
+<path d="M 640 78 L 718 78" fill="none" stroke="#8a8a8a" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="679" y="64" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">after the</text>
+<text x="679" y="92" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="middle">last net</text>
+</svg>

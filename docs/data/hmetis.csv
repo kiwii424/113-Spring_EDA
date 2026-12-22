@@ -1,0 +1,3 @@
+input,cells,nets,hmetis_cut,hmetis_part0,hmetis_part1
+input2.txt.hgr,6291,6511,33,3090,3201
+input3.txt.hgr,85013,89187,18,43769,41244

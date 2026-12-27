@@ -80,10 +80,4 @@ $(OUTPUTDIR):
 
 
 clean:
-	rm -rf $(OBJDIR) $(TARGET) ./110511210 110511210.tar
-	rm -r $(TESTDIR)/testcase0/testcase0.lg
-	rm -r $(TESTDIR)/testcase1/testcase1.lg
-	rm -r $(TESTDIR)/testcase2/testcase2.lg
-	rm -r $(TESTDIR)/testcase3/testcase3.lg
-	rm -r $(TESTDIR)/testcase4/testcase4.lg
-
+	rm -rf $(OBJDIR) $(TARGET)

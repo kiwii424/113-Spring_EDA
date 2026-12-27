@@ -1,0 +1,12 @@
+case,order,nodes
+case1,acbd,8
+case1,abcd,6
+case2,abcdefghij,12
+case2,acegibdfhj,64
+case3,abcdefghi,11
+case3,ihgfedcba,11
+case3,acegibdfh,11
+case4,abcdefgh,47
+case4,ghefcdab,43
+case4,acegbdfh,42
+case4,hgfedcba,43

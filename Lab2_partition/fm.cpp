@@ -13,17 +13,26 @@ void FM::Solve() {
     this->InitPartition();
     this->InitNetPartSize();
 
-    int index_constrain = -1, max_index = 0;
+    // Pass 1 starts from all cells on side 0 (unbalanced), so it only builds the
+    // initial balanced partition: keep its best balanced prefix even if the gain is
+    // negative. Later passes are normal FM passes from that balanced partition.
+    int max_index = 0;
+    bool first_pass = true;
+#ifdef FM_TRACE
+    int trace_pass = 0;
+    cerr << "pass " << trace_pass << " cut " << this->CalculateCutSize()
+         << " part0 " << part_size_[0] << " part1 " << part_size_[1] << endl;
+#endif
     while (max_index >= 0) {
         this->InitCell();
 
         gain_stack_.clear();
         move_stack_.clear();
         vector<Cell *> temp;
-        int move_cnt = 0, total_gain = 0, max_gain = INT_MIN;
-        max_index = -1;
-        bool bug_flag = false;
-        while (index_constrain == -1 || move_cnt < index_constrain) {
+        int move_cnt = 0, total_gain = 0;
+        int max_gain = first_pass ? INT_MIN : 0;  // later passes: empty prefix is balanced
+        max_index = first_pass ? -1 : 0;
+        while (true) {
 
             Cell *move_cell = this->FindMaxGainCell();
             if (move_cell == nullptr) break;
@@ -32,7 +41,6 @@ void FM::Solve() {
             buckets_[from]->DeleteMaxGainNode();
 
             if (move_cell->IsLock()) {
-                bug_flag = true;
                 break;
             }
             else if (this->IsMoveLegal(move_cell)) {
@@ -59,13 +67,20 @@ void FM::Solve() {
             }
         }
 
-        if (index_constrain == -1 && bug_flag == false)
-            index_constrain = max_index;
-
         this->UndoMoves(max_index);
 
-        if (max_gain <= 0)
+#ifdef FM_TRACE
+        // Opt-in per-pass log (build with `make trace`); off in the normal build.
+        cerr << "pass " << ++trace_pass << " moves " << move_cnt
+             << " best_prefix " << max_index << " max_gain " << max_gain
+             << " cut " << this->CalculateCutSize()
+             << " part0 " << part_size_[0] << " part1 " << part_size_[1] << endl;
+#endif
+
+        // stop when a full pass finds no improving prefix
+        if (!first_pass && max_gain <= 0)
             break;
+        first_pass = false;
     }
 }
 
@@ -128,6 +143,8 @@ Cell* FM::FindMaxGainCell() {
     int selectIdx;
     if (part_size_[0] == lower_bound_)      selectIdx = 1;
     else if (part_size_[1] == lower_bound_) selectIdx = 0;
+    else if (!buckets_[0]->GetMaxGainNode()) selectIdx = 1;
+    else if (!buckets_[1]->GetMaxGainNode()) selectIdx = 0;
     else
         selectIdx = (buckets_[0]->GetMaxGain() > buckets_[1]->GetMaxGain()) ? 0 : 1;
 

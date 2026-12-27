@@ -1,0 +1,13 @@
+input,pass,cut,part0,part1,best_prefix,pass_gain
+input2.txt.hgr,1,335,3461,2830,2830,-335
+input2.txt.hgr,2,243,3453,2838,4112,92
+input2.txt.hgr,3,160,3243,3048,210,83
+input2.txt.hgr,4,157,3051,3240,6288,3
+input2.txt.hgr,5,127,3258,3033,397,30
+input2.txt.hgr,6,106,3344,2947,112,21
+input2.txt.hgr,7,97,3061,3230,6177,9
+input2.txt.hgr,8,90,3064,3227,3,7
+input2.txt.hgr,9,90,3064,3227,0,0
+input3.txt.hgr,1,43,45085,39928,39928,-43
+input3.txt.hgr,2,39,45206,39807,121,4
+input3.txt.hgr,3,39,45206,39807,0,0

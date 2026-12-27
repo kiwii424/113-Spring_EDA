@@ -1,0 +1,22 @@
+# Build artifacts
+*.o
+*.d
+*.a
+Lab1_BDD/Lab1
+Lab2_partition/Lab2
+Lab2_partition/Lab2_trace
+Lab3_GR/D2DGRter
+Lab3_GR/obj/
+
+# Scratch outputs
+Lab1_BDD/out.txt
+docs/data/fm_trace_*.log
+
+# OS and editor files
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/

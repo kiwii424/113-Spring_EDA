@@ -22,5 +22,9 @@ $(EXECUTABLE): main.cpp fm.o
 fm.o: fm.cpp fm.h partition.hpp
 	$(CC) $(CFLAGS) -o fm.o -c fm.cpp
 
+# Same solver with a per-pass log on stderr (used by docs/make_figures.py).
+trace: main.cpp fm.cpp fm.h partition.hpp
+	$(CC) $(CFLAGS) -DFM_TRACE -o Lab2_trace main.cpp fm.cpp
+
 clean:
-	rm -rf *.o $(EXECUTABLE)
+	rm -rf *.o $(EXECUTABLE) Lab2_trace

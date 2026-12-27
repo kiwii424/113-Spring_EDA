@@ -138,6 +138,7 @@ class BucketList{
             for (int i = -max_num_pins_; i <= max_num_pins_; ++i) {
                 head_nodes_[i]->SetNext(nullptr);
             }
+            max_gain_ = -max_num_pins_;
         }
 
         // modify
@@ -152,10 +153,7 @@ class BucketList{
             node->SetNext(nullptr);
             if (next != nullptr)
                 next->SetPrev(head);
-            // find next max gain
-            while( max_gain_ > -max_num_pins_ && head_nodes_[max_gain_]->GetNext() == nullptr) {
-                max_gain_--;
-            }
+            UpdateMaxGain();
         }
         void DeleteNode(Node* node) { // (prev)-(node)-(next) >> (prev)-(next)
             Node* prev = node->GetPrev();
@@ -167,6 +165,7 @@ class BucketList{
             node->SetNext(nullptr);
             if (next != nullptr)
                 next->SetPrev(prev);
+            UpdateMaxGain();
         }
         void InsertNode(Node* node, int gain) { // head-next >> head-node-next
             assert(head_nodes_.find(gain) != head_nodes_.end());
@@ -183,6 +182,13 @@ class BucketList{
         }
 
     private:
+        // find next max gain
+        void UpdateMaxGain() {
+            while( max_gain_ > -max_num_pins_ && head_nodes_[max_gain_]->GetNext() == nullptr) {
+                max_gain_--;
+            }
+        }
+
         int max_gain_;
         int max_num_pins_;
         map<int, Node*> head_nodes_;

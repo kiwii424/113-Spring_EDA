@@ -31,5 +31,5 @@ Labs 1, 2 and 3 are my own code. The course provided the handouts, inputs and ch
 
 - Course: 電子設計自動化演算法與實作 (Electronic Design Automation Algorithms and Implementation)
 - National Yang Ming Chiao Tung University, Department of Electrical and Computer Engineering, Spring 2025 (113-2)
-- Instructors: 劉建男, 趙家佐
+- Instructors: 劉建男(Chien-Nan(Jimmy) Liu), 趙家佐(Chia-Tso(Mango) Chao)
 - Course code 515152, permanent course number EEEC20106, 3 credits
